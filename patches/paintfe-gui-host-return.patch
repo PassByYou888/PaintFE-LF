@@ -152,7 +152,7 @@ index 0000000..14439ef
 +            None,
 +            "window closed before return",
 +        );
-+        log_info!("HostReturn: cancelled by closing window");
++        std::process::exit(0);
 +    }
 +
 +    /// Flatten and export the active document to the host-requested output
@@ -231,7 +231,7 @@ index 0000000..14439ef
 +                    bytes.unwrap_or(0),
 +                    config.output_path.display()
 +                );
-+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
++                std::process::exit(0);
 +            }
 +            Err(error) => {
 +                let message = format!("返回应用失败：{error}");
