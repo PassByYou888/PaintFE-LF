@@ -1,0 +1,6 @@
+# PaintFE-LF Demo Numbering Ledger
+
+- `1510` — PaintFE-LF Pascal CLI Demo (`_1510_PaintFE_CLI/`, output `Binary/_1510_PaintFE_CLI.exe`). Status: built with repository `scripts/build_pascal_demo.ps1`; Windows real run exit 0, 1280x853 → 1280x853 JPEG 510,131 B, 2 ops, engine 559 ms; evidence `source-data/win/1510_PaintFE_CLI_result.json` / `_run.log` / `1510_paintfe_out.jpg`.
+- `1511` — PaintFE-LF Studio LCL Demo (`_1511_PaintFE_Studio/`, output `Binary/_1511_PaintFE_Studio.exe`). Status: built with repository `scripts/build_pascal_demo.ps1`; Windows `--auto --preset=vintage` real run ok=true, 5 ops, engine 679 ms, output 740,958 B; screenshot `demos/screenshots/1511_pascal_studio.jpg` and `source-data/win/1511_PaintFE_Studio_screen.png`; evidence `_result.json` / `_run.log`.
+- Source sync: `common/` mirrors repository `clients/pascal/` plus `PaintFEDemo.Kit.pas` and `lf/`; demo project files are identical to the local Windows demo copy apart from relative output paths in `.lpi`.
+- No RETIRED or SUPERSEDED numbers; future demos continue from `1512+` after checking this ledger.

@@ -1,0 +1,49 @@
+# PaintFE-LF (llms.txt)
+
+PaintFE-LF is a practical image-editing service for Pascal (Delphi / Lazarus / FPC) and Linux applications.
+It wraps the headless CLI + Rhai script engine of the MIT-licensed desktop editor PaintFE (upstream kylejckson/PaintFE v1.5.11, Rust).
+
+## Service
+- Entry: paintfe_lf_service.py (Python 3.10+, stdlib; Pillow optional for probe)
+- LingoFuse app name: PaintFE ; endpoint: ipc:paintfe ; protocol v = 1
+- Config: config/service.json (app, endpoint, engine_exe, engine_timeout_s=120, max_input_bytes=268435456, max_script_bytes=262144, max_batch_jobs=64, log_dir, temp_dir)
+- Engine discovery: env PAINTFE_ENGINE / PAINTFE_EXE, config engine_exe, deploy/engine, deploy_linux/engine, engine/, ../PaintFE/bin, ../PaintFE/src/target/release, PATH paintfe/PaintFE
+- Envelope: request {"v":1,"seq":1,"data":{...}} ; success {"ok":true,"v":1,"api":"...","data":{...},"meta":{...}} ; failure {"ok":false,"v":1,"api":"...","error":{"code":"...","message":"...","detail":"..."},"meta":{...}}
+
+## APIs
+- paintfe.info : service/engine/ops/formats summary
+- paintfe.health : engine_found, engine_path, engine_version, platform, python, pillow, uptime_s, callers
+- paintfe.capabilities : 28 operations with parameter schema + formats
+- paintfe.probe {input} -> {width,height,format,mode,frames,bytes} (needs Pillow)
+- paintfe.edit {input,output,ops[],format?,quality?=90,overwrite?=false,dry_run?=false,timeout_s?} -> {input,output,format,quality,script,dry_run,input_width,input_height,width,height,engine_ms,output_bytes,ops}
+- paintfe.script {input,output,script,format?,quality?,overwrite?,dry_run?,timeout_s?}
+- paintfe.batch {jobs:[...<=64 edit params...]} -> {total,succeeded,failed,elapsed_ms,results[]}
+- paintfe.ping {note} ; paintfe.bye {reason} ; paintfe.shutdown {reason}
+
+## Operations (28)
+geometry: crop(x,y,width,height), resize(width,height,method=nearest|bilinear|bicubic|lanczos), resize_canvas(width,height,anchor=top-left..bottom-right|tl/tc/tr/cl/c/cr/bl/bc/br), rotate(degrees=90|180|270|-90), flip(axis=horizontal|vertical|both)
+adjust: brightness_contrast(brightness,contrast -255..255), exposure(ev -5..5), levels(black,white,gamma), hsl(hue -180..180,saturation,lightness -100..100), invert, desaturate, sepia(strength 0..1)
+filter: blur(sigma 0.1..100), box_blur(radius 1..100), motion_blur(angle,distance), sharpen(amount 0..10), reduce_noise(strength 0..10), median(radius 1..20), noise(amount 0..100,monochrome), pixelate(size 1..100), crystallize(size 2..100), bulge(amount -1..2), twist(angle -360..360), glow(radius 1..100,intensity 0..2), vignette(strength,softness 0..1), halftone(dot_size 2..50), ink(strength,threshold 0..1), oil_painting(radius 1..10)
+Formats: png, jpeg, webp, bmp, tga, ico, tiff, gif, pfe (engine CLI also accepts jxl, avif, heic, psd directly)
+Limits: <=128 ops per job, input <=256 MiB, script <=256 KiB, quality 1..100
+
+## Error codes
+BAD_REQUEST, UNKNOWN_API, UNKNOWN_OP, BAD_OP_PARAM, INPUT_NOT_FOUND, INPUT_TOO_LARGE, INPUT_UNREADABLE, OUTPUT_EXISTS, OUTPUT_INVALID, OUTPUT_FAILED, ENGINE_NOT_FOUND, ENGINE_FAILED, ENGINE_TIMEOUT, SCRIPT_TOO_LARGE, SCRIPT_FAILED, PROBE_UNAVAILABLE, INTERNAL
+
+## Pascal client (clients/pascal/, FPC 3.2.2 + Lazarus, Windows + Linux)
+Units: PaintFE.Types, PaintFE.Json, PaintFE.Protocol, PaintFE.Client, PaintFE.Service.Manager, PaintFE.Facade (+ lf/lingofuse_import.pas, lf/lingofuse_helper.pas)
+Minimal use:
+  Facade := TPAINTFEFacade.Create('', PAINTFE_DEFAULT_ENDPOINT, True);
+  Ops := TPAINTFEOpsBuilder.Create;
+  Ops.AddCrop(60,40,760,520).AddResize(480,360).AddBrightnessContrast(12,8).AddSharpen(1.5).AddRotate(PAINTFE_ROTATE_CW90);
+  R := Facade.Edit('in.png','out.jpg',Ops,'jpeg',90,True);
+Key methods: Facade.StartService(Msg), Info, Health, Probe, CapabilitiesJson, Edit, EditParams, RunScript, BatchRaw, StopService; Client.Connect/Disconnect/Ping/Bye/Shutdown/CallRawText
+Docs: docs/API.md, docs/BUILD_AND_RUN.md, docs/LINUX_INTEGRATION.md, docs/UPSTREAM_SELECTION.md, docs/DEPENDENCIES.md, docs/PLATFORM_COMPATIBILITY.md
+
+## Verified (CPU-only x86_64 Linux)
+- cargo build --release upstream v1.5.11 OK (16m30s, 45 MB binary)
+- 14 unit tests OK; FPC 3.2.2 end-to-end smoke OK (info/health/probe/edit/bye/shutdown; 6 ops -> 360x480 jpeg, engine ~233 ms)
+- Python C4 client end-to-end OK (5 ops -> 480x360 webp, engine ~331 ms)
+
+## License
+Apache-2.0 for original wrapper code; upstream PaintFE is MIT (not bundled); see THIRD_PARTY_NOTICES.md.
