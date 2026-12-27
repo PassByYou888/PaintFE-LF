@@ -4,7 +4,8 @@
 
 - 服务入口：`paintfe_lf_service.py`（App `PaintFE`，LingoFuse 地址 `ipc:paintfe`，协议 v1）
 - 上游引擎：`kylejckson/PaintFE` v1.5.11（MIT），仓库 https://github.com/kylejckson/PaintFE
-- 本项目仓库：上架后见 GitHub / Gitee 同名仓库 `PaintFE-LF`
+- 本项目仓库：GitHub https://github.com/PassByYou888/PaintFE-LF ｜ Gitee https://gitee.com/passbyyou888/PaintFE-LF
+- 版本发布：GitHub https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.1.0 ｜ Gitee https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.1.0
 - 根许可：Apache-2.0（本项目原创的 Python 服务、Pascal 客户端、脚本与文档）；上游 PaintFE 为 MIT，详见 `THIRD_PARTY_NOTICES.md`
 - 英文说明：`README_en.md`；给模型的速览：`llms.txt`
 

@@ -4,6 +4,8 @@
 
 - Service entry: `paintfe_lf_service.py` (App `PaintFE`, LingoFuse endpoint `ipc:paintfe`, protocol v1)
 - Upstream engine: `kylejckson/PaintFE` v1.5.11 (MIT) — https://github.com/kylejckson/PaintFE
+- Project repository: GitHub https://github.com/PassByYou888/PaintFE-LF | Gitee https://gitee.com/passbyyou888/PaintFE-LF
+- Release v0.1.0: https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.1.0 | https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.1.0
 - License: Apache-2.0 for this wrapper (Python service, Pascal client, scripts, docs); upstream PaintFE stays MIT (see `THIRD_PARTY_NOTICES.md`)
 
 ## Why PaintFE-LF
