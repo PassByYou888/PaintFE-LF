@@ -1,0 +1,10 @@
+23:06:19  constructor begin
+23:06:19  image loaded: assets\park_dog.jpg (1280x853)
+23:06:19  constructor done; image=assets\park_dog.jpg bmp=true
+23:06:19  PaintFE Studio shown; auto=true
+23:06:19  request: input=assets\park_dog.jpg output=Binary\Temp\paintfe_studio_preview.jpg format=jpeg ops=[{"op":"brightness_contrast","brightness":6,"contrast":10},{"op":"sepia","strength":0.45},{"op":"sharpen","amount":0.600000023841858},{"op":"noise","amount":6,"monochrome":false},{"op":"vignette","strength":0.349999994039536,"softness":0.6}]
+23:06:33  service: PaintFE-LF service started at ipc:paintfe
+23:06:33  info: PaintFE-LF 0.1.0  service=PaintFE  endpoint=ipc:paintfe  engine=PaintFE 1.5.11 (win32)  available=True  ops=28  formats=[png, jpeg, webp, bmp, tga, ico, tiff, gif, pfe]
+23:06:33  edit ok: 1280 x 853  jpeg  740958 bytes  5 ops  engine 679 ms  -> Binary\Temp\paintfe_studio_preview.jpg
+23:06:34  screen captured: Binary\_1511_PaintFE_Studio_screen.png [True 1416x939]
+23:06:34  result json: Binary\_1511_PaintFE_Studio_result.json ok=true

@@ -39,3 +39,6 @@ venv/
 .venv/
 models/
 data/
+
+# Keep sanitized run logs in source-data as evidence
+!source-data/**

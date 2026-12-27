@@ -1,0 +1,11 @@
+PaintFE-LF CLI demo, endpoint=ipc:paintfe  preset=natural
+image: assets\park_dog.jpg (240858 bytes)
+output: Binary\_1510_paintfe_out.jpg  format=jpeg quality=92
+service ready in 12250 ms: PaintFE-LF service started at ipc:paintfe
+info: PaintFE-LF 0.1.0  service=PaintFE  endpoint=ipc:paintfe  engine=PaintFE 1.5.11 (win32)  available=True  ops=28  formats=[png, jpeg, webp, bmp, tga, ico, tiff, gif, pfe]
+probe: 1280 x 853  format=jpeg  mode=RGB  frames=1  240858 bytes
+ops (2): [{"op":"brightness_contrast","brightness":10,"contrast":8},{"op":"sharpen","amount":1.2}]
+edit ok: 1280 x 853  jpeg  510131 bytes  2 ops  engine 559 ms  -> Binary\_1510_paintfe_out.jpg
+expected output: Binary\_1510_paintfe_out.jpg  exists=True  bytes=510131
+result json: Binary\_1510_PaintFE_CLI_result.json
+run log: Binary\_1510_PaintFE_CLI_run.log  (True)
