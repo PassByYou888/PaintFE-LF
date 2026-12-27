@@ -1,0 +1,3 @@
+# Runtime requirements for the PaintFE-LF Python service (stdlib only).
+# Optional: Pillow enables paintfe.probe metadata (width/height/format/mode).
+Pillow>=9.0

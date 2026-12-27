@@ -1,0 +1,11 @@
+{
+  "app": "PaintFE",
+  "endpoint": "ipc:paintfe",
+  "engine_exe": "",
+  "engine_timeout_s": 120,
+  "max_input_bytes": 268435456,
+  "max_script_bytes": 262144,
+  "max_batch_jobs": 64,
+  "log_dir": "logs",
+  "temp_dir": "Temp"
+}

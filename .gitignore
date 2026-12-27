@@ -1,0 +1,41 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Local runtime state
+Binary/
+Temp/
+logs/
+build/
+*.lps
+*.or
+*.log
+
+# Compiled Pascal / native artifacts
+*.o
+*.ppu
+*.dcu
+*.exe
+*.dll
+*.so
+*.so.*
+*.dylib
+*.a
+*.lib
+
+# Vendored runtime binaries (LingoFuse DLLs / engine executables / archives)
+deploy/
+deploy_linux/
+deploy_win/
+engine/
+*.zip
+*.tar.gz
+*.deb
+*.rpm
+
+# Local environments
+.env
+venv/
+.venv/
+models/
+data/
