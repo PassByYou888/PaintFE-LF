@@ -1,0 +1,25 @@
+{
+  "ok" : true,
+  "image" : "assets/park_dog.jpg",
+  "status" : "Done: 1280×853 → 1280×853 in 679 ms (engine), 5 ops",
+  "preset" : "Vintage warm",
+  "data" : {
+    "output" : "Binary/Temp/paintfe_studio_preview.jpg",
+    "format" : "jpeg",
+    "engine_ms" : 6.7936000000000001E+002,
+    "wall_ms" : 5.4791880123794242E-321,
+    "input_width" : 1280,
+    "input_height" : 853,
+    "width" : 1280,
+    "height" : 853,
+    "op_count" : 5,
+    "output_bytes" : 7.4095800000000000E+005,
+    "error_code" : "",
+    "error_message" : ""
+  },
+  "evidence" : {
+    "screenshot" : "Binary/_1511_PaintFE_Studio_screen.png",
+    "screenshot_detail" : "True 1416x939",
+    "service" : "PaintFE-LF v0.1.0  ·  engine 1.5.11  ·  ipc:paintfe"
+  }
+}

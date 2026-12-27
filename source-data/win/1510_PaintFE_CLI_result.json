@@ -1,0 +1,27 @@
+{
+  "ok" : true,
+  "image" : "assets/park_dog.jpg",
+  "preset" : "natural",
+  "error_code" : "",
+  "total_ms" : 29797,
+  "output" : "Binary/_1510_paintfe_out.jpg",
+  "data" : {
+    "format" : "jpeg",
+    "engine_ms" : 5.5852999999999997E+002,
+    "wall_ms" : 17109,
+    "input_width" : 1280,
+    "input_height" : 853,
+    "width" : 1280,
+    "height" : 853,
+    "op_count" : 2,
+    "output_bytes" : 510131,
+    "ops" : "[{\"op\":\"brightness_contrast\",\"brightness\":10,\"contrast\":8},{\"op\":\"sharpen\",\"amount\":1.2}]"
+  },
+  "service" : {
+    "ok" : true,
+    "version" : "0.1.0",
+    "endpoint" : "ipc:paintfe",
+    "engine_version" : "1.5.11",
+    "summary" : "PaintFE-LF 0.1.0  service=PaintFE  endpoint=ipc:paintfe  engine=PaintFE 1.5.11 (win32)  available=True  ops=28  formats=[png, jpeg, webp, bmp, tga, ico, tiff, gif, pfe]"
+  }
+}
