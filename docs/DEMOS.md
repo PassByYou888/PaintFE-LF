@@ -1,6 +1,15 @@
 # Demo Guide
 
-Two Lazarus/FPC demos exercise the PaintFE-LF service over LingoFuse `ipc:paintfe` on a real photo. They share the six `PaintFE.*.pas` client units, `demos/common/PaintFEDemo.Kit.pas`, the LingoFuse Pascal bindings in `demos/common/lf/`, and the Z-series `zcore/` units. Each `.lpi` references `..\common`, `..\common\lf` and `..\zcore`, so a demo can be opened and built directly from the repository.
+There are three Lazarus/FPC demos: `_1512_PaintFE_HostEditor` is the Linux host-app demo that launches the modified PaintFE GUI and refreshes the image after **Finish & Return**; the legacy demos `_1510_PaintFE_CLI` and `_1511_PaintFE_Studio` exercise the PaintFE-LF service over LingoFuse `ipc:paintfe` on a real photo. Both legacy demos share the six `PaintFE.*.pas` client units, `demos/common/PaintFEDemo.Kit.pas`, the LingoFuse Pascal bindings in `demos/common/lf/`, and the Z-series `zcore/` units.
+
+## 1512 — PaintFE Host Editor (Linux)
+
+- Project: `demos/_1512_PaintFE_HostEditor/PaintFEHost.lpi` → `build/host_demo/PaintFEHost`
+- Purpose: minimal host application that displays an image, launches the modified PaintFE GUI, waits for the user to click **“完成并返回”** (`Ctrl+Enter`), reads the returned meta JSON and refreshes the preview. Cancel via `Alt+F4` keeps the previous image.
+- Build/run: `bash scripts/build_paintfe_gui_linux.sh` then `bash scripts/build_host_demo_linux.sh`, then run `build/host_demo/PaintFEHost --editor=... --image=...`; full protocol and Pascal API are in `docs/HOST_EDITOR_INTEGRATION.md`.
+- Verified: Linux x86_64, Lazarus 2.2.0 / FPC 3.2.2; 960×640 PNG 108,199 B returned, 3359 pixels changed; screenshots `demos/screenshots/_1512_PaintFE_HostEditor_{host,editor,after}.png`.
+
+Legacy demos:
 
 Build both from the repository root:
 

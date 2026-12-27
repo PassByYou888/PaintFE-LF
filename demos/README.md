@@ -1,13 +1,14 @@
 # PaintFE-LF Pascal Demos
 
-Two Lazarus/FPC demos live here. They call the Python service through LingoFuse (`ipc:paintfe`) using the client units and LingoFuse bindings in `common/` and the Z-series units in `zcore/`.
+The primary Linux demo is `_1512_PaintFE_HostEditor/` (LCL host app that launches the modified PaintFE GUI and refreshes the image after **Finish & Return**). The legacy Windows demos `_1510_PaintFE_CLI` and `_1511_PaintFE_Studio` call the Python service through LingoFuse (`ipc:paintfe`) using the client units and LingoFuse bindings in `common/` and the Z-series units in `zcore/`.
 
-- `_1510_PaintFE_CLI/` — console demo (project `PaintFE_CLI.lpi`, output `Binary/_1510_PaintFE_CLI.exe`).
-- `_1511_PaintFE_Studio/` — one-window LCL image editor demo (project `PaintFE_Studio.lpi`, output `Binary/_1511_PaintFE_Studio.exe`), UI defined in `PaintFEStudio.Form.lfm` with standard LCL controls; supports `--auto` with window capture.
+- `_1512_PaintFE_HostEditor/` — Linux Lazarus host editor demo (project `PaintFEHost.lpi`, output `build/host_demo/PaintFEHost`), paired `PaintFEHost.Form.lfm` + `PaintFEHost.Form.pas`; see `../docs/HOST_EDITOR_INTEGRATION.md`.
+- `_1510_PaintFE_CLI/` — legacy console demo (project `PaintFE_CLI.lpi`, output `Binary/_1510_PaintFE_CLI.exe`).
+- `_1511_PaintFE_Studio/` — legacy one-window LCL image editor demo (project `PaintFE_Studio.lpi`, output `Binary/_1511_PaintFE_Studio.exe`), UI defined in `PaintFEStudio.Form.lfm` with standard LCL controls; supports `--auto` with window capture.
 - `common/` — `PaintFE.Types.pas`, `PaintFE.Json.pas`, `PaintFE.Protocol.pas`, `PaintFE.Client.pas`, `PaintFE.Service.Manager.pas`, `PaintFE.Facade.pas`, `PaintFEDemo.Kit.pas`, and `lf/` LingoFuse bindings.
 - `zcore/` — Z-series core units needed by the demos and the shared kit.
 - `assets/` — two real Pexels photos used by the demos and the documentation.
-- `screenshots/` — real demo screenshot (`1511_pascal_studio.jpg`).
+- `screenshots/` — real demo screenshots (`1511_pascal_studio.jpg` and `_1512_PaintFE_HostEditor_*.png`).
 
 Quick build and run (from the repository root):
 

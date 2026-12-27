@@ -1,6 +1,16 @@
 # 构建与运行
 
-适用：`PaintFE-LF` v0.1.0，引擎上游 `kylejckson/PaintFE` v1.5.11（MIT）。
+适用：`PaintFE-LF` v0.2.0（GUI 宿主内置编辑器）与原有 v0.1.0 无头服务，引擎上游 `kylejckson/PaintFE` v1.5.11（MIT）。
+
+## 0. GUI 宿主模式（v0.2.0，Linux）
+
+```bash
+bash scripts/build_paintfe_gui_linux.sh   # 克隆上游固定提交 + 打补丁 + cargo build --release -> build/paintfe_gui/PaintFE
+bash scripts/build_host_demo_linux.sh     # lazbuild -> build/host_demo/PaintFEHost
+./build/host_demo/PaintFEHost --editor="$PWD/build/paintfe_gui/PaintFE" --image="$PWD/build/host_demo/assets/sample.png"
+```
+
+完整协议、Pascal 单元与实跑记录见 `docs/HOST_EDITOR_INTEGRATION.md`；以下为原有 LingoFuse 服务模式。
 
 ## 1. 运行时组成
 

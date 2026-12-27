@@ -1,97 +1,96 @@
-# PaintFE-LF — a practical image-editing service for Pascal and Linux apps
+# PaintFE-LF — modified PaintFE embedded editor + Pascal host integration
 
-> A lightweight, practical image-editing service for Pascal (Delphi / Lazarus) and Linux applications. One `paintfe.edit` request crops, resizes, rotates, flips, grades and filters an image; execution is done by the headless CLI and Rhai script engine of the open-source desktop editor **PaintFE** (MIT, Rust).
+> A practical, native image-editor integration for Linux desktop apps and Pascal (Lazarus/FPC): the host launches the modified **PaintFE GUI** with an image, the user edits in the familiar native editor, clicks the orange **“Finish & Return”** button (or presses `Ctrl+Enter`), and the editor exports the result, writes a status JSON and exits. The host reads the status and refreshes its image.
 
-- Service entry: `paintfe_lf_service.py` (App `PaintFE`, LingoFuse endpoint `ipc:paintfe`, protocol v1)
-- Upstream engine: `kylejckson/PaintFE` v1.5.11 (MIT) — https://github.com/kylejckson/PaintFE
-- Project repository: GitHub https://github.com/PassByYou888/PaintFE-LF | Gitee https://gitee.com/passbyyou888/PaintFE-LF
-- Release v0.1.0: https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.1.0 | https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.1.0
-- License: Apache-2.0 for this wrapper (Python service, Pascal client, scripts, docs); upstream PaintFE stays MIT (see `THIRD_PARTY_NOTICES.md`)
+- Upstream editor: **kylejckson/PaintFE** v1.5.11 (Rust, MIT), pinned commit `fcd8fe75f75e9eb69aeee9f97fa3a3710b5315b8`
+- Modification: source patch `patches/paintfe-gui-host-return.patch` (adds `src/host_return.rs`, `src/app/host_return.rs`, etc.) — a real GUI change, not a wrapper around the old CLI/API
+- Pascal host unit: `clients/pascal/PaintFE.Editor.Host.pas` (FPC 3.2.2, no LCL/LingoFuse dependency)
+- Lazarus host demo: `demos/_1512_PaintFE_HostEditor/` (paired `.lfm` + `.pas`, body text ≥12pt)
+- Repository: GitHub https://github.com/PassByYou888/PaintFE-LF | Gitee https://gitee.com/passbyyou888/PaintFE-LF
+- Release v0.2.0: GitHub https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.2.0 | Gitee https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.2.0
+- Legacy headless LingoFuse service (`paintfe_lf_service.py`, 6 Pascal client units, CLI/Studio demos) is retained for batch/server automation
+- License: Apache-2.0 for original project code; upstream PaintFE is MIT (`THIRD_PARTY_NOTICES.md`)
+- Full integration guide: `docs/HOST_EDITOR_INTEGRATION.md`
 
-## Why PaintFE-LF
-
-- **Not another Photoshop.** A small native engine invoked headlessly; no heavy runtime, no cloud, no model download.
-- **Linux first, Windows too.** The engine ships official builds for both; the service is pure Python 3.10+ stdlib (Pillow optional for `probe`).
-- **Easy to embed.** JSON envelopes over LingoFuse IPC; a 6-unit Pascal client with auto-start process manager is included; any other language can speak the same JSON.
-- **Friendly editing UI exists upstream.** PaintFE itself is a full desktop editor (24 tools, layers, filters, 26 UI languages); this project exposes its engine to your own UI.
-- **28 composable operations and 9 output formats.** Crop, resize, canvas, rotate, flip, brightness/contrast, exposure, levels, HSL, invert, desaturate, sepia, blurs, sharpen, denoise, median, noise, pixelate, crystallize, bulge, twist, glow, vignette, halftone, ink, oil painting. Formats: png, jpeg, webp, bmp, tga, ico, tiff, gif, pfe.
-
-Selection notes (GitHub stars as of 2026-12-27; full matrix in `docs/UPSTREAM_SELECTION.md`):
-
-| Candidate | Stars | Verdict |
-| --- | --- | --- |
-| photocraft | 86k | Photoshop-scale rewrite, too heavy |
-| Graphite | 28k | Full 2D creative suite, too heavy |
-| lightcraft / RapidRAW | 17k / 11.7k | RAW developers (AGPL for RapidRAW) |
-| ImageToolbox | 16k | Android only |
-| JS web editors (4 projects) | 3.5k-8k | Web apps, no headless CLI |
-| Pinta | 4.2k | GTK app without automation API |
-| **PaintFE** | **434** | **Selected**: active, native, headless CLI |
-
-## Architecture
+## Host workflow
 
 ```mermaid
-flowchart LR
-  APP["Your app / demo<br/>Pascal or any language"] -->|"JSON over LingoFuse ipc:paintfe"| SVC["paintfe_lf_service.py<br/>App PaintFE, protocol v1"]
-  SVC -->|"Rhai script + flags"| ENG["PaintFE headless CLI<br/>upstream v1.5.11, CPU"]
-  ENG --> OUT["Output image / result JSON"]
+sequenceDiagram
+  participant Host as Host app (Lazarus/FPC etc.)
+  participant Editor as Modified PaintFE GUI
+  participant FS as Filesystem
+  Host->>Editor: PaintFE input.png --return-output out.png --return-meta out.meta.json
+  Editor->>FS: user edits natively (brush/crop/color/layers/filters...)
+  Editor->>FS: Finish & Return / Ctrl+Enter: export output + atomic meta JSON
+  Editor-->>Host: process exits
+  Host->>FS: read meta (status/format/width/height/bytes)
+  Host->>Host: reload output image and refresh UI
 ```
+
+- Without `--return-output`, the editor behaves like upstream PaintFE and hides the custom button.
+- Host mode bypasses single-instance forwarding, so every launch is an independent editor process.
+- Optional `--return-format` and `--return-quality 1..100` (default: output extension, quality 90); `.pfe/.psd` are rejected as flattened output.
+- Closing the window directly returns `status: "cancelled"`, writes no output, and leaves the source untouched.
 
 ## Quick start (Linux)
 
 ```bash
-python3 -m pip install -r requirements.txt
-python3 scripts/fetch_engine.py --platform linux-x64
-# or build from source: bash scripts/build_linux.sh --from <PaintFE-src-dir>
-python3 paintfe_lf_service.py --health
-python3 paintfe_lf_service.py --selftest --input tests/assets/sample.png \
-  --output Temp/out.jpg --format jpeg --quality 90 --overwrite \
-  --ops '[{"op":"resize","width":480,"height":360},{"op":"sepia"}]'
-LD_LIBRARY_PATH="$PWD/deploy_linux/lib" python3 paintfe_lf_service.py   # serve on ipc:paintfe
+# Requires Rust toolchain, upstream GTK3 system deps, Lazarus 2.2+ / FPC 3.2.2
+
+# 1) clone pinned upstream -> apply patch -> cargo build --release
+bash scripts/build_paintfe_gui_linux.sh
+# output: build/paintfe_gui/PaintFE
+
+# 2) build the Lazarus host demo
+bash scripts/build_host_demo_linux.sh
+# output: build/host_demo/PaintFEHost + assets/sample.png
+
+# 3) run
+./build/host_demo/PaintFEHost \
+  --editor="$PWD/build/paintfe_gui/PaintFE" \
+  --image="$PWD/build/host_demo/assets/sample.png"
 ```
 
-## Quick start (Windows)
+Click path: **Open PaintFE editor** → edit → **Finish & Return** (top bar) / `Ctrl+Enter` → host refreshes preview and shows dimensions/format/bytes. Press `Alt+F4` in the editor to cancel; the host keeps the current image.
 
-```powershell
-python scripts\fetch_engine.py --platform windows-x64
-python paintfe_lf_service.py --health
-python paintfe_lf_service.py
-.\scripts\fetch_runtime.ps1 -Source "<LingoFuse binary directory>"
-.\scripts\build_pascal_demo.ps1
-```
-
-Two Lazarus/FPC demos live in `demos/`: `_1510_PaintFE_CLI` and `_1511_PaintFE_Studio`; see `docs/DEMOS.md`.
-
-## Pascal API in one glance
+## Pascal host API
 
 ```pascal
-uses PaintFE.Types, PaintFE.Protocol, PaintFE.Facade;
-Facade := TPAINTFEFacade.Create('', PAINTFE_DEFAULT_ENDPOINT, True);
-Ops := TPAINTFEOpsBuilder.Create;
-Ops.AddCrop(60, 40, 760, 520).AddResize(480, 360).AddBrightnessContrast(12, 8).AddSharpen(1.5);
-R := Facade.Edit('in.png', 'out.jpg', Ops, 'jpeg', 90);
+Host := TPaintFEEditorHost.Create('/opt/app/editor/PaintFE');
+if Host.Launch('/data/photo.png', '/data/photo.edited.png') then
+begin
+  Res := Host.WaitForCompletion;   // or Timer + Host.CheckCompleted(Res) in a GUI
+  if Res.Success then
+    ShowMessage(Format('%dx%d %s (%d bytes)', [Res.Width, Res.Height, Res.Format, Res.Bytes]));
+end;
 ```
 
-Units: `PaintFE.Types`, `PaintFE.Json`, `PaintFE.Protocol`, `PaintFE.Client`, `PaintFE.Service.Manager`, `PaintFE.Facade` plus `lf/lingofuse_import.pas` and `lf/lingofuse_helper.pas`.
+Status values: `phsOk / phsCancelled / phsLaunchFailed / phsMetaMissing / phsMetaInvalid / phsOutputMissing / phsError`.
 
-## Measured on a CPU-only x86_64 Linux machine
+## Verified on Linux x86_64 (Xvfb)
 
-- Upstream `cargo build --release`: finished in 16m30s, binary 45 MB (v1.5.11).
-- Headless CLI chain (crop → resize → brightness/contrast → sharpen → vignette → rotate → JPEG q90): 960x640 → 360x480 in ~374 ms.
-- `python3 -m unittest discover -s tests`: 14 tests OK (`source-data/linux/unittest_linux.txt`).
-- End-to-end: FPC 3.2.2 client → auto-started Python service → `info / health / probe / edit / bye / shutdown` OK, ~233 ms engine time (`source-data/linux/linux_smoke_result.txt`).
+- Modified PaintFE build: OK (`cargo build --release`, 46,957,056 bytes).
+- Host GUI end-to-end (brush stroke → Finish & Return): OK; meta `status=ok`, 960×640 PNG, 108,199 bytes, 3359 pixels changed; host preview refreshed.
+- Shortcut + quality (`Ctrl+Enter`, `--return-quality 88`): OK; JPEG 26,698 bytes, meta `status=ok`.
+- Cancel (`Alt+F4` in editor): OK; no output, meta `status=cancelled`, source SHA-256 unchanged.
+- Pascal unit tests (fake editor: ok/cancel/no-meta): 3/3 PASS.
 
-## Measured on Windows x86_64
+Screenshots: `demos/screenshots/_1512_PaintFE_HostEditor_{host,editor,after}.png`.
 
-- `scripts\build_pascal_demo.ps1` (Lazarus 4.x / FPC 3.2.2): `_1510_PaintFE_CLI.exe` 8,750,230 B and `_1511_PaintFE_Studio.exe` 13,852,672 B built and linked.
-- CLI demo: `park_dog.jpg` 1280x853 → 1280x853 JPEG 510,131 B, 2 ops, engine 559 ms (`source-data/win/`).
-- Studio demo: `--auto --preset=vintage`, 5 ops, engine 394 ms, output 740,958 B; screenshot `demos/screenshots/1511_pascal_studio.jpg`, evidence in `source-data/win/`.
-- Demo guide: `docs/DEMOS.md`; compatibility matrix and gaps: `docs/PLATFORM_COMPATIBILITY.md`.
+## Legacy headless service (optional)
+
+`paintfe_lf_service.py` still exposes 28 composable operations over LingoFuse (`ipc:paintfe`), plus `paintfe.script`, `paintfe.batch`, `paintfe.probe`. Earlier Linux/Windows service and CLI/Studio demo evidence remains under `source-data/`; see `docs/API.md`, `docs/BUILD_AND_RUN.md`, `docs/LINUX_INTEGRATION.md`, `docs/DEMOS.md`.
 
 ## Layout
 
-`paintfe_lf_service.py` entry, `src/paintfelf/` Python package, `clients/pascal/` Pascal client, `config/service.json`, `demos/` Lazarus demos, `docs/` API and integration notes, `scripts/` build helpers, `tests/`, `vendor/lingofuse/` Python binding, `source-data/` evidence.
+- `patches/paintfe-gui-host-return.patch` — GUI host-return source patch.
+- `scripts/build_paintfe_gui_linux.sh` — clone pinned upstream, apply patch and build.
+- `scripts/build_host_demo_linux.sh` — build the Lazarus host demo.
+- `clients/pascal/PaintFE.Editor.Host.pas` — Pascal host launch/poll/meta unit.
+- `demos/_1512_PaintFE_HostEditor/` — Lazarus host demo (`.lfm/.pas/.lpr/.lpi`).
+- `demos/_1510_PaintFE_CLI/`, `demos/_1511_PaintFE_Studio/` — legacy demos.
+- `paintfe_lf_service.py`, `src/paintfelf/`, `clients/pascal/` — legacy LingoFuse service and client.
 
 ## License
 
-Apache-2.0 for original work (`LICENSE`, `LICENSE_OVERVIEW.md`). Upstream PaintFE is MIT by Kyle Jackson and is not bundled in this repository. See `THIRD_PARTY_NOTICES.md`.
+Apache-2.0 for original work (`LICENSE`, `LICENSE_OVERVIEW.md`). Upstream PaintFE is MIT by Kyle Jackson; the repository does not bundle its binaries and fetches/patches source via the build script. See `THIRD_PARTY_NOTICES.md`.

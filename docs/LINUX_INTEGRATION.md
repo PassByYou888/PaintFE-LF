@@ -1,9 +1,10 @@
 # Linux 集成指南
 
-本文说明怎样把 PaintFE-LF 嵌进你在 Linux 上的应用（桌面程序、服务或脚本），两条路线可选：
+本文说明怎样把 PaintFE-LF 嵌进你在 Linux 上的应用（桌面程序、服务或脚本），三条路线可选：
 
-1. **LingoFuse 服务模式（推荐）**：应用 → `paintfe.*` JSON → Python 服务 → PaintFE 引擎。适合多请求、需要并发与状态、语言不限。
-2. **引擎直调模式**：应用直接以子进程运行 `PaintFE -i in -o out -s script.rhai`。零依赖（不需要 Python 与 LingoFuse），适合只做格式转换或固定脚本批处理。
+1. **GUI 宿主编辑器模式（推荐，内置图片编辑器）**：宿主打开图片时拉起改版 PaintFE GUI，用户编辑后点击顶栏“完成并返回”，编辑器导出图片并写状态 JSON，宿主读取后刷新。详见 `docs/HOST_EDITOR_INTEGRATION.md`。
+2. **LingoFuse 服务模式（可选，批处理/服务端）**：应用 → `paintfe.*` JSON → Python 服务 → PaintFE 引擎。适合多请求、需要并发与状态、语言不限。
+3. **引擎直调模式**：应用直接以子进程运行 `PaintFE -i in -o out -s script.rhai`。零依赖（不需要 Python 与 LingoFuse），适合只做格式转换或固定脚本批处理。
 
 ## 1. 目录与库准备
 
