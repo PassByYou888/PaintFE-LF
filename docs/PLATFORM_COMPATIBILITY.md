@@ -13,7 +13,7 @@ Verified in release 0.1.0:
 Test matrix:
 
 - Linux: `python3 -m unittest discover -s tests` (14/14 OK); CLI selftest; Python client end-to-end through LingoFuse; FPC 3.2.2 Pascal smoke client end-to-end (`info`, `health`, `probe`, `edit`, `bye`, `shutdown`).
-- Windows: repository `scripts/build_pascal_demo.ps1` build; CLI auto run (`park_dog.jpg`, 2 ops, engine 559 ms); Studio auto run (`--preset=vintage`, 5 ops, engine 679 ms) with `PrintWindow` screenshot.
+- Windows: repository `scripts/build_pascal_demo.ps1` build; CLI auto run (`park_dog.jpg`, 2 ops, engine 559 ms); Studio auto run (`--preset=vintage`, 5 ops, engine 394 ms) with `PrintWindow` screenshot.
 - Error paths: `INPUT_NOT_FOUND`, `OUTPUT_EXISTS`, `UNKNOWN_OP`, `BAD_OP_PARAM`, `PROBE_UNAVAILABLE` covered by unit tests or documented handler branches in `docs/API.md`.
 
 Not verified in 0.1.0 (honest gaps):

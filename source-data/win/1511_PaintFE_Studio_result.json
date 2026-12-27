@@ -1,13 +1,13 @@
 {
   "ok" : true,
   "image" : "assets/park_dog.jpg",
-  "status" : "Done: 1280×853 → 1280×853 in 679 ms (engine), 5 ops",
+  "status" : "Done: 1280×853 → 1280×853 in 394 ms (engine), 5 ops",
   "preset" : "Vintage warm",
   "data" : {
     "output" : "Binary/Temp/paintfe_studio_preview.jpg",
     "format" : "jpeg",
-    "engine_ms" : 6.7936000000000001E+002,
-    "wall_ms" : 5.4791880123794242E-321,
+    "engine_ms" : 3.9354000000000002E+002,
+    "wall_ms" : 2.5493787325408322E-321,
     "input_width" : 1280,
     "input_height" : 853,
     "width" : 1280,

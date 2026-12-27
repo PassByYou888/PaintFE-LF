@@ -85,7 +85,7 @@ Units: `PaintFE.Types`, `PaintFE.Json`, `PaintFE.Protocol`, `PaintFE.Client`, `P
 
 - `scripts\build_pascal_demo.ps1` (Lazarus 4.x / FPC 3.2.2): `_1510_PaintFE_CLI.exe` 8,750,230 B and `_1511_PaintFE_Studio.exe` 13,852,672 B built and linked.
 - CLI demo: `park_dog.jpg` 1280x853 → 1280x853 JPEG 510,131 B, 2 ops, engine 559 ms (`source-data/win/`).
-- Studio demo: `--auto --preset=vintage`, 5 ops, engine 679 ms, output 740,958 B; screenshot `demos/screenshots/1511_pascal_studio.jpg`, evidence in `source-data/win/`.
+- Studio demo: `--auto --preset=vintage`, 5 ops, engine 394 ms, output 740,958 B; screenshot `demos/screenshots/1511_pascal_studio.jpg`, evidence in `source-data/win/`.
 - Demo guide: `docs/DEMOS.md`; compatibility matrix and gaps: `docs/PLATFORM_COMPATIBILITY.md`.
 
 ## Layout

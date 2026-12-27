@@ -168,7 +168,7 @@ Windows x86_64（Lazarus 4.x / FPC 3.2.2 / Python 3.14，引擎为上游官方 `
 
 - 从仓库根运行 `scripts\build_pascal_demo.ps1`：`_1510_PaintFE_CLI.exe`（8,750,230 B）与 `_1511_PaintFE_Studio.exe`（13,852,672 B）均编译链接通过。
 - CLI Demo：`park_dog.jpg` 1280x853 → 1280x853 JPEG 510,131 B，2 个操作，engine 559 ms；证据 `source-data/win/1510_PaintFE_CLI_result.json` 与 `_run.log`。
-- Studio Demo：`--auto --preset=vintage` 无人值守跑完并截屏，5 个操作，engine 679 ms，输出 740,958 B；证据 `source-data/win/1511_PaintFE_Studio_result.json`、`_run.log`、`_screen.png` 与 `demos/screenshots/1511_pascal_studio.jpg`。
+- Studio Demo：`--auto --preset=vintage` 无人值守跑完并截屏，5 个操作，engine 394 ms，输出 740,958 B；证据 `source-data/win/1511_PaintFE_Studio_result.json`、`_run.log`、`_screen.png` 与 `demos/screenshots/1511_pascal_studio.jpg`。
 - Demo 说明见 `docs/DEMOS.md`，平台矩阵与未验证项见 `docs/PLATFORM_COMPATIBILITY.md`。
 
 ## 10. 许可与致谢

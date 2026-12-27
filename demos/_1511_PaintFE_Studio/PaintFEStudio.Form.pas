@@ -325,7 +325,7 @@ begin
       err := '';
       LoadImageFile(FImagePath, err);
     end;
-  AppendLogLine(FLog, 'constructor done; image=' + FImagePath + ' bmp=' + BoolWord(FOrigLoaded));
+  AppendLogLine(FLog, 'constructor done; image=' + ExtractFileName(FImagePath) + ' bmp=' + BoolWord(FOrigLoaded));
   FlushLog;
   UpdateUI;
 end;
@@ -563,7 +563,7 @@ begin
   FEditedLoaded := False;
   FHasResult := False;
   ImgEdited.Picture.Clear;
-  AppendLogLine(FLog, 'image loaded: ' + APath + ' (' + IntToStr(w) + 'x' + IntToStr(h) + ')');
+  AppendLogLine(FLog, 'image loaded: ' + ExtractFileName(APath) + ' (' + IntToStr(w) + 'x' + IntToStr(h) + ')');
   FStatus := 'Image loaded. Click Apply edits to run the PaintFE engine.';
   FStatusErr := False;
   LblOrigInfo.Caption := IntToStr(w) + ' × ' + IntToStr(h) + ' px  ·  source';
@@ -619,7 +619,7 @@ begin
   FResultOk := False;
   FStatus := 'Running PaintFE engine (' + ExtractFileName(FImagePath) + ' -> ' + Fmt + ')...';
   FStatusErr := False;
-  AppendLogLine(FLog, 'request: input=' + FImagePath + ' output=' + OutputPath + ' format=' + Fmt + ' ops=' + Ops.AsJson);
+  AppendLogLine(FLog, 'request: input=' + ExtractFileName(FImagePath) + ' output=' + ExtractFileName(OutputPath) + ' format=' + Fmt + ' ops=' + Ops.AsJson);
   FJob := TStudioJob.Create(True);
   FJob.BaseDir := FBaseDir;
   FJob.Endpoint := FEndpoint;
@@ -748,7 +748,7 @@ begin
       Application.ProcessMessages;
       Sleep(150);
       if PACaptureForm(Self, FShotPath, FShotDetail) then
-        AppendLogLine(FLog, 'screen captured: ' + FShotPath + ' [' + FShotDetail + ']')
+        AppendLogLine(FLog, 'screen captured: ' + ExtractFileName(FShotPath) + ' [' + FShotDetail + ']')
       else
         AppendLogLine(FLog, 'screen capture failed: ' + FShotDetail);
       SaveResultJson;
