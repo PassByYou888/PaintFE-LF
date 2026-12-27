@@ -1,0 +1,23 @@
+{
+  "survey_date": "2026-12-27",
+  "source": "GitHub repository metadata (stargazers_count, license, primary language, archived flag)",
+  "requirement": "practical image editor: popular, valuable, not Photoshop-scale, friendly UI, easy to integrate on Linux, then exposed to Pascal",
+  "candidates": [
+    {"repo": "storytold/photocraft", "stars": 86000, "language": "Rust", "license": "Apache-2.0", "verdict": "rejected", "reason": "Photoshop-scale rewrite, too heavy"},
+    {"repo": "Graphite", "stars": 28000, "language": "Rust", "license": "Apache-2.0", "verdict": "rejected", "reason": "full 2D creative suite, too heavy"},
+    {"repo": "storytold/lightcraft", "stars": 17000, "language": "Rust", "license": "open source", "verdict": "rejected", "reason": "RAW developer only"},
+    {"repo": "T8RIN/ImageToolbox", "stars": 16000, "language": "Kotlin", "license": "open source", "verdict": "rejected", "reason": "Android only"},
+    {"repo": "RapidRAW", "stars": 11700, "language": "TypeScript", "license": "AGPL-3.0", "verdict": "rejected", "reason": "RAW developer, AGPL"},
+    {"repo": "vue-fabric-editor", "stars": 8018, "language": "Vue/JS", "license": "MIT", "verdict": "rejected", "reason": "web poster editor, no native CLI"},
+    {"repo": "jspaint", "stars": 7900, "language": "JS", "license": "MIT", "verdict": "rejected", "reason": "web MS Paint clone, no automation"},
+    {"repo": "nhn/tui.image-editor", "stars": 7657, "language": "JS", "license": "MIT", "verdict": "rejected", "reason": "archived (2023), web library"},
+    {"repo": "Pinta", "stars": 4212, "language": "C#/GTK", "license": "MIT", "verdict": "rejected", "reason": "desktop only, no headless interface"},
+    {"repo": "viliusle/miniPaint", "stars": 3538, "language": "JS", "license": "MIT", "verdict": "rejected", "reason": "web app, no CLI"},
+    {"repo": "kylejckson/PaintFE", "stars": 434, "language": "Rust", "license": "MIT", "verdict": "selected", "reason": "active, lightweight desktop editor with headless CLI + Rhai batch, native Linux/Windows, friendly UI"},
+    {"repo": "PhotoFlare", "stars": 481, "language": "C++/Qt", "license": "GPL-3.0", "verdict": "rejected", "reason": "GPL, no automation interface"},
+    {"repo": "LazPaint", "stars": 563, "language": "Pascal/LCL", "license": "GPL-3.0", "verdict": "rejected", "reason": "GPL, standalone GUI"},
+    {"repo": "ksnip/kImageAnnotator", "stars": 95, "language": "C++/Qt", "license": "LGPL", "verdict": "rejected", "reason": "annotation widget only, not a general editor"}
+  ],
+  "selected": "kylejckson/PaintFE",
+  "selected_version": "v1.5.11"
+}

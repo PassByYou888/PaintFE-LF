@@ -1,0 +1,7 @@
+[INFO] Successfully loaded from system PATH: liblingofuse.so
+INFO ok= True service= PaintFE engine= {'name': 'PaintFE', 'version': '1.5.11', 'expected_version': '1.5.11', 'available': True, 'platform': 'linux'}
+PROBE ok= True {'input': '<repo>/tests/assets/sample.png', 'bytes': 68003, 'probe_engine': 'pillow', 'width': 960, 'height': 640, 'format': 'png', 'mode': 'RGB', 'frames': 1}
+EDIT ok= True size= (480, 360) bytes= 47528 engine_ms= 330.94 ops= 5
+BAD_OP -> False {'code': 'UNKNOWN_OP', 'message': 'unknown operation: warp'}
+SHUTDOWN -> True {'accepted': True}
+LF_PrepareClient: KeepAlive("ipc:paintfe",0,"LingoFuse@Tag=1")

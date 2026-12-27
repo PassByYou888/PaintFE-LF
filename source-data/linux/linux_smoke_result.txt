@@ -1,0 +1,13 @@
+OK service: PaintFE-LF service started at ipc:paintfe
+INFO: PaintFE-LF 0.1.0  service=PaintFE  endpoint=ipc:paintfe  engine=PaintFE 1.5.11 (linux)  available=True  ops=28  formats=[png, jpeg, webp, bmp, tga, ico, tiff, gif, pfe]
+HEALTH: status=ok  engine=<repo>/deploy_linux/engine/PaintFE (1.5.11)  platform=linux  python=3.10.12  pillow=True  callers=1
+PROBE: 960 x 640  format=png  mode=RGB  frames=1  68003 bytes
+EDIT: 360 x 480  jpeg  29364 bytes  6 ops  engine 233 ms  -> <repo>/source-data/linux/pascal_smoke_out.jpg
+EDIT SCRIPT: crop_canvas(60, 40, 760, 520);
+resize_image(480, 360, "lanczos");
+apply_brightness_contrast(14.0, 10.0);
+apply_sharpen(1.5);
+apply_vignette(0.35, 0.5);
+rotate_canvas_90cw();
+
+OK bye
