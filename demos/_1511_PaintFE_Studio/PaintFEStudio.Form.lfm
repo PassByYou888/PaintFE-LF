@@ -9,6 +9,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
   Color = 1970186
   DoubleBuffered = True
   Font.Height = -17
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Position = poScreenCenter
   OnClose = DoClose
@@ -30,6 +31,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'PaintFE Studio'
       Font.Color = 16777215
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -40,6 +42,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Practical image editor  ·  PaintFE engine 1.5.11  ·  LingoFuse ipc:paintfe  ·  Pascal / LCL'
       Font.Color = 12632256
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -54,6 +57,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Connecting to service...'
       Font.Color = 15527148
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -74,6 +78,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = '1  ·  Source photo'
       Font.Color = 16777215
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -87,6 +92,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'No image loaded'
       Font.Color = 12632256
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -96,6 +102,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = '2  ·  Preset & adjustments'
       Font.Color = 16777215
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -106,6 +113,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Brightness  (-100..100)'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -115,6 +123,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Contrast  (-100..100)'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -124,6 +133,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Sharpen  (0..50, x0.1)'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -133,6 +143,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Vignette  (0..100 %)'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -142,6 +153,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Rotate'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -151,6 +163,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Resize  (10..200 %)'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -160,6 +173,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Output format'
       Font.Color = 15527148
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
     end
@@ -172,6 +186,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Caption = 'Ready'
       Font.Color = 16777215
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentColor = False
       WordWrap = True
@@ -228,6 +243,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Width = 130
       Height = 30
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       MaxValue = 100
       MinValue = -100
@@ -241,6 +257,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Width = 130
       Height = 30
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       MaxValue = 100
       MinValue = -100
@@ -254,6 +271,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Width = 130
       Height = 30
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       MaxValue = 50
       MinValue = 0
@@ -267,6 +285,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Width = 130
       Height = 30
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       MaxValue = 100
       MinValue = 0
@@ -295,6 +314,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Width = 130
       Height = 30
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       MaxValue = 200
       MinValue = 10
@@ -323,6 +343,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Height = 54
       Caption = 'Apply edits  ▶'
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -346,6 +367,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
       Color = 1970698
       Font.Color = 15198183
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       ReadOnly = True
@@ -378,6 +400,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
         Caption = 'Original'
         Font.Color = 16777215
         Font.Height = -19
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentColor = False
@@ -400,6 +423,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
         Caption = 'No image loaded'
         Font.Color = 12632256
         Font.Height = -15
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentColor = False
       end
@@ -419,6 +443,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
         Caption = 'Edited result  (PaintFE engine)'
         Font.Color = 16777215
         Font.Height = -19
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentColor = False
@@ -441,6 +466,7 @@ object PaintFEStudioForm: TzPaintFEStudioForm
         Caption = '—'
         Font.Color = 12632256
         Font.Height = -15
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentColor = False
       end
