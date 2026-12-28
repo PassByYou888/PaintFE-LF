@@ -1,16 +1,23 @@
-# PaintFE-LF — 改版 PaintFE 内置图片编辑器 + Pascal 宿主集成
+# PaintFE-LF — 独立 PaintFE 图片编辑器 + 可被 API/宿主调用的内置图片编辑器
 
-> 给 Linux 桌面应用与 Pascal（Lazarus/FPC）应用使用的**实用、界面友好**内置图片编辑器方案：宿主打开图片时拉起改版 **PaintFE GUI**，用户在原生编辑器里改图，点击顶栏橙色 **“完成并返回”** 按钮（或 `Ctrl+Enter`）后，编辑器导出结果、写回状态 JSON 并退出；宿主读取状态后自动刷新图片。
+> 一个**双形态独立工具项目**：既可以直接作为独立图片编辑器打开、编辑、保存（无需宿主），也可以被 API/宿主应用调用作为内置图片编辑器。宿主打开图片时拉起改版 **PaintFE GUI**，用户在原生编辑器里改图，点击顶栏橙色 **“完成并返回”** 按钮（或 `Ctrl+Enter`）后导出结果、写回状态 JSON 并退出；宿主读取状态后自动刷新图片。
 
 - 上游编辑器：**kylejckson/PaintFE** v1.5.11（Rust，MIT），固定提交 `fcd8fe75f75e9eb69aeee9f97fa3a3710b5315b8`
 - 改造方式：源码级补丁 `patches/paintfe-gui-host-return.patch`，新增 `src/host_return.rs`、`src/app/host_return.rs` 等，**不是**对原 CLI/API 的包装
 - Pascal 宿主单元：`clients/pascal/PaintFE.Editor.Host.pas`（FPC 3.2.2 实测，不依赖 LCL / LingoFuse）
 - Lazarus 宿主 Demo：`demos/_1512_PaintFE_HostEditor/`（`.lfm` + `.pas` 成对，正文 ≥12pt）
 - 本项目仓库：GitHub https://github.com/PassByYou888/PaintFE-LF ｜ Gitee https://gitee.com/passbyyou888/PaintFE-LF
-- 版本发布：GitHub https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.2.0 ｜ Gitee https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.2.0
+- 版本发布：GitHub https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.2.1 ｜ Gitee https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.2.1
+- 独立工具便携包：`PaintFE-LF-0.2.1-linux-x86_64.tar.gz`（解压后运行 `./PaintFE-LF/paintfe-lf 图片路径`）
 - 原有 LingoFuse 无头服务（`paintfe_lf_service.py`、6 个 Pascal 客户端单元、CLI/Studio Demo）继续保留，适合批处理与服务端自动化
 - 根许可：Apache-2.0（本项目原创部分）；上游 PaintFE 为 MIT，详见 `THIRD_PARTY_NOTICES.md`
 - 完整接入文档：`docs/HOST_EDITOR_INTEGRATION.md`；英文说明：`README_en.md`；模型速览：`llms.txt`
+
+## 两种使用形态（独立工具 + API/宿主调用）
+
+- **独立工具形态**：解压便携包或构建后直接运行 `./paintfe-lf 图片.png`；在原生 PaintFE 界面编辑，用 `Ctrl+S` 保存或 `File → Save As`（`Ctrl+Shift+S`）另存；不需要宿主、脚本或集成代码。
+- **API/宿主调用形态**：宿主 APP 通过标准 `--return-output/--return-meta` 协议拉起编辑器，或使用 Pascal 单元 `PaintFE.Editor.Host.pas`；用户点「完成并返回」后回传图片与状态 JSON，取消则保留原图。
+- 两种形态共用同一改版 PaintFE 原生 GUI；独立工具在 zpascal.net「工具与应用」分类下独立展示，用户可在本工具与 Z-PicEditor 之间按喜好选择。
 
 ## 1. 定位：做 APP 里的内置图片编辑器，而不是再造 Photoshop
 
@@ -43,6 +50,19 @@ sequenceDiagram
 - 直接关窗：不弹保存提示，写 `status: "cancelled"`，原图不变。
 
 ## 3. 快速开始（Linux）
+
+### A. 独立工具形态（直接运行编辑保存）
+
+下载 Release 便携包 `PaintFE-LF-0.2.1-linux-x86_64.tar.gz` 解压后运行：
+
+```bash
+tar -xzf PaintFE-LF-0.2.1-linux-x86_64.tar.gz
+./PaintFE-LF/paintfe-lf /path/to/photo.png
+```
+
+从源码构建后运行 `./paintfe-lf /path/to/photo.png`（脚本自动寻找 `build/paintfe_gui/PaintFE`，也可用 `PAINTFE_EDITOR` 指定二进制）。在编辑器里直接改图，按 `Ctrl+S` 保存或 `Ctrl+Shift+S` 另存；不传 `--return-output` 时不会出现宿主按钮，行为与上游 PaintFE 一致。
+
+### B. 宿主/API 调用形态
 
 ```bash
 # 依赖：Rust 工具链、GTK3 等上游系统库（见 scripts/build_linux.sh）、Lazarus 2.2+ / FPC 3.2.2
@@ -149,6 +169,7 @@ Windows x86_64（Lazarus 4.x / FPC 3.2.2 / Python 3.14，上游官方 `PaintFE.e
 
 - `patches/paintfe-gui-host-return.patch`：改版 PaintFE GUI 的源码补丁（相对上游固定提交）。
 - `scripts/build_paintfe_gui_linux.sh`：克隆上游固定提交、打补丁并编译 `build/paintfe_gui/PaintFE`。
+- `paintfe-lf`：独立工具启动脚本；`scripts/package_linux_portable.sh`：组装独立便携包。
 - `scripts/build_host_demo_linux.sh`：用 lazbuild 构建 `build/host_demo/PaintFEHost`。
 - `clients/pascal/PaintFE.Editor.Host.pas`：Pascal 宿主拉起/轮询/解析单元。
 - `demos/_1512_PaintFE_HostEditor/`：Lazarus LCL 宿主 Demo（`.lfm/.pas/.lpr/.lpi`）与截图。

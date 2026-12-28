@@ -1,7 +1,12 @@
 # PaintFE-LF (llms.txt)
 
-PaintFE-LF integrates a modified native PaintFE GUI editor into host apps (Linux/Pascal) and also keeps the legacy headless LingoFuse service API.
+PaintFE-LF is a dual-mode independent tool project: a standalone native PaintFE image editor for direct open/edit/save, and an API/host-callable embedded editor for Linux/Pascal apps; the legacy headless LingoFuse service API is also kept.
 Repos: https://github.com/PassByYou888/PaintFE-LF | https://gitee.com/passbyyou888/PaintFE-LF
+
+## Standalone tool mode (no host required)
+- Launcher in repo: ./paintfe-lf [image] (finds build/paintfe_gui/PaintFE or PAINTFE_EDITOR; portable package uses PaintFE beside the launcher)
+- Portable package: PaintFE-LF-0.2.1-linux-x86_64.tar.gz -> PaintFE-LF/paintfe-lf
+- Edit natively, save with Ctrl+S or Save As with Ctrl+Shift+S; without --return-output the host button is hidden and behavior matches upstream PaintFE
 
 ## Primary: GUI host editor mode
 - Upstream: kylejckson/PaintFE v1.5.11 (MIT, Rust), pinned commit fcd8fe75f75e9eb69aeee9f97fa3a3710b5315b8

@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# PaintFE-LF standalone launcher: open the native editor directly (no host app required).
+set -eu
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "${PAINTFE_EDITOR:-}" ]; then
+  BIN="$PAINTFE_EDITOR"
+elif [ -x "$DIR/PaintFE" ]; then
+  BIN="$DIR/PaintFE"
+else
+  BIN="$DIR/build/paintfe_gui/PaintFE"
+fi
+if [ ! -x "$BIN" ]; then
+  echo "PaintFE-LF: editor binary not found." >&2
+  echo "  Portable package: keep PaintFE next to this launcher." >&2
+  echo "  Source checkout: run bash scripts/build_paintfe_gui_linux.sh first," >&2
+  echo "  or set PAINTFE_EDITOR to an existing PaintFE binary." >&2
+  exit 1
+fi
+exec "$BIN" "$@"

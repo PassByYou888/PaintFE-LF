@@ -1,16 +1,23 @@
-# PaintFE-LF — modified PaintFE embedded editor + Pascal host integration
+# PaintFE-LF — standalone PaintFE image editor + API/host-callable embedded editor
 
-> A practical, native image-editor integration for Linux desktop apps and Pascal (Lazarus/FPC): the host launches the modified **PaintFE GUI** with an image, the user edits in the familiar native editor, clicks the orange **“Finish & Return”** button (or presses `Ctrl+Enter`), and the editor exports the result, writes a status JSON and exits. The host reads the status and refreshes its image.
+> A dual-mode independent tool project: use it directly as a standalone image editor (open, edit, save — no host required), or call it as an embedded image editor through the host API. The host launches the modified **PaintFE GUI** with an image, the user edits in the familiar native editor, clicks the orange **“Finish & Return”** button (or presses `Ctrl+Enter`), and the editor exports the result, writes a status JSON and exits. The host reads the status and refreshes its image.
 
 - Upstream editor: **kylejckson/PaintFE** v1.5.11 (Rust, MIT), pinned commit `fcd8fe75f75e9eb69aeee9f97fa3a3710b5315b8`
 - Modification: source patch `patches/paintfe-gui-host-return.patch` (adds `src/host_return.rs`, `src/app/host_return.rs`, etc.) — a real GUI change, not a wrapper around the old CLI/API
 - Pascal host unit: `clients/pascal/PaintFE.Editor.Host.pas` (FPC 3.2.2, no LCL/LingoFuse dependency)
 - Lazarus host demo: `demos/_1512_PaintFE_HostEditor/` (paired `.lfm` + `.pas`, body text ≥12pt)
 - Repository: GitHub https://github.com/PassByYou888/PaintFE-LF | Gitee https://gitee.com/passbyyou888/PaintFE-LF
-- Release v0.2.0: GitHub https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.2.0 | Gitee https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.2.0
+- Release v0.2.1: GitHub https://github.com/PassByYou888/PaintFE-LF/releases/tag/v0.2.1 | Gitee https://gitee.com/passbyyou888/PaintFE-LF/releases/tag/v0.2.1
+- Standalone Linux package: `PaintFE-LF-0.2.1-linux-x86_64.tar.gz` (extract and run `./PaintFE-LF/paintfe-lf photo.png`)
 - Legacy headless LingoFuse service (`paintfe_lf_service.py`, 6 Pascal client units, CLI/Studio demos) is retained for batch/server automation
 - License: Apache-2.0 for original project code; upstream PaintFE is MIT (`THIRD_PARTY_NOTICES.md`)
 - Full integration guide: `docs/HOST_EDITOR_INTEGRATION.md`
+
+## Two usage modes (standalone tool + API/host-callable editor)
+
+- **Standalone tool**: extract the release package (or build) and run `./paintfe-lf photo.png`; edit in the native PaintFE window and press `Ctrl+S` to save or `Ctrl+Shift+S` for Save As. No host process or integration code is needed.
+- **API/host-callable editor**: a host app launches the editor with the standard `--return-output/--return-meta` protocol or the Pascal `PaintFE.Editor.Host.pas` unit; the user clicks **Finish & Return** to send the image and status JSON back, while closing the window cancels without touching the source.
+- Both modes share the same modified native GUI. PaintFE-LF is listed as an independent tool under zpascal.net's Tools & Applications category, selectable alongside Z-PicEditor.
 
 ## Host workflow
 
@@ -33,6 +40,19 @@ sequenceDiagram
 - Closing the window directly returns `status: "cancelled"`, writes no output, and leaves the source untouched.
 
 ## Quick start (Linux)
+
+### A. Standalone tool (run, edit, save directly)
+
+Download `PaintFE-LF-0.2.1-linux-x86_64.tar.gz` from Releases, extract and run:
+
+```bash
+tar -xzf PaintFE-LF-0.2.1-linux-x86_64.tar.gz
+./PaintFE-LF/paintfe-lf /path/to/photo.png
+```
+
+From a source build, run `./paintfe-lf /path/to/photo.png` (it finds `build/paintfe_gui/PaintFE` automatically, or set `PAINTFE_EDITOR`). Edit and press `Ctrl+S` to save or `Ctrl+Shift+S` for Save As. Without `--return-output`, no host button is shown and behavior matches upstream PaintFE.
+
+### B. Host/API callable mode
 
 ```bash
 # Requires Rust toolchain, upstream GTK3 system deps, Lazarus 2.2+ / FPC 3.2.2
@@ -85,6 +105,7 @@ Screenshots: `demos/screenshots/_1512_PaintFE_HostEditor_{host,editor,after}.png
 
 - `patches/paintfe-gui-host-return.patch` — GUI host-return source patch.
 - `scripts/build_paintfe_gui_linux.sh` — clone pinned upstream, apply patch and build.
+- `paintfe-lf` — standalone launcher; `scripts/package_linux_portable.sh` — build the standalone portable package.
 - `scripts/build_host_demo_linux.sh` — build the Lazarus host demo.
 - `clients/pascal/PaintFE.Editor.Host.pas` — Pascal host launch/poll/meta unit.
 - `demos/_1512_PaintFE_HostEditor/` — Lazarus host demo (`.lfm/.pas/.lpr/.lpi`).

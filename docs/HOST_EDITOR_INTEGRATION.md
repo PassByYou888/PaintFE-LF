@@ -4,6 +4,11 @@
 
 > 这是对上游 PaintFE v1.5.11（commit `fcd8fe75f75e9eb69aeee9f97fa3a3710b5315b8`，MIT）的源码级改造，而不是调用它原有 CLI/API 的包装层。原有 LingoFuse 无头服务仍保留，供批处理或纯服务端场景选用。
 
+## 0. 两种使用形态
+
+- **独立工具模式**：直接运行 `./paintfe-lf <图片>`（或便携包 `./PaintFE-LF/paintfe-lf <图片>`）；不传 `--return-output` 时不进入宿主模式，界面与上游 PaintFE 一致，使用 `Ctrl+S` 保存、`Ctrl+Shift+S` 另存。适合用户单独打开工具编辑图片并保存。
+- **API/宿主调用模式**：宿主按本文协议传入 `--return-output/--return-meta`，顶栏出现「完成并返回」按钮，用户编辑后回传结果或取消保留原图。两种模式共用同一编辑器内核与构建产物。
+
 ## 1. 一键构建
 
 ```bash
